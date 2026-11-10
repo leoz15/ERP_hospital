@@ -35,6 +35,7 @@ import {
   Check,
   Warehouse,
 } from 'lucide-react';
+import { EditItemModal } from '@/components/items/EditItemModal';
 
 export default function ItemMasterPage() {
   const { addToast, refreshKey } = useApp();
@@ -50,6 +51,24 @@ export default function ItemMasterPage() {
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedItemDetail, setSelectedItemDetail] = useState<any | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
+
+  // Edit Item Modal
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [itemToEdit, setItemToEdit] = useState<any | null>(null);
+
+  const handleOpenEdit = (it: any) => {
+    setItemToEdit(it);
+    setShowEditModal(true);
+  };
+
+  const handleEditSuccess = (updatedItem: any) => {
+    setItems((prev) =>
+      prev.map((it) => (it.id === updatedItem.id ? { ...it, ...updatedItem } : it))
+    );
+    if (selectedItemDetail && selectedItemDetail.id === updatedItem.id) {
+      setSelectedItemDetail((prev: any) => ({ ...prev, ...updatedItem }));
+    }
+  };
 
   // Filters
   const [search, setSearch] = useState('');
@@ -250,14 +269,26 @@ export default function ItemMasterPage() {
                       )}
                     </td>
                     <td className="py-3 px-4 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenDetail(it.id)}
-                        className="px-3 py-1 bg-blue-50/80 hover:bg-blue-100 text-[#2563EB] rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 border border-blue-200 shadow-2xs"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>ดูข้อมูล</span>
-                      </button>
+                      <div className="flex items-center justify-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenDetail(it.id)}
+                          className="px-2.5 py-1 bg-blue-50/80 hover:bg-blue-100 text-[#2563EB] rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1 border border-blue-200 shadow-2xs"
+                          title="ดูข้อมูลสินค้า 360°"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>ดูข้อมูล</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEdit(it)}
+                          className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-[#334155] rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1 border border-slate-200 shadow-2xs"
+                          title="แก้ไขข้อมูลสินค้าและบาร์โค้ด"
+                        >
+                          <Edit3 className="w-3.5 h-3.5 text-slate-500" />
+                          <span>แก้ไข</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -386,13 +417,14 @@ export default function ItemMasterPage() {
                 </button>
 
                 {selectedItemDetail && (
-                  <Link
-                    href={`/items/${selectedItemDetail.id}`}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEdit(selectedItemDetail)}
                     className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-all"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>แก้ไขข้อมูล (Edit)</span>
-                  </Link>
+                  </button>
                 )}
 
                 <button
@@ -753,7 +785,7 @@ export default function ItemMasterPage() {
                         <div className="pt-2 border-t border-dashed border-slate-200 text-xs flex justify-between items-center">
                           <span className="text-[#64748B]">บาร์โค้ด:</span>
                           <span className="font-mono font-bold text-[#0F172A]">
-                            {selectedItemDetail.barcode || '8850123400094'}
+                            {selectedItemDetail.barcode || '-'}
                           </span>
                         </div>
                       </div>
@@ -983,13 +1015,14 @@ export default function ItemMasterPage() {
                       <History className="w-3.5 h-3.5 text-[#64748B]" />
                       <span>บัตรสต็อก (Stock Card)</span>
                     </Link>
-                    <Link
-                      href={`/items/${selectedItemDetail.id}`}
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEdit(selectedItemDetail)}
                       className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-all"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
-                      <span>เปิดหน้ารายละเอียดและแก้ไข</span>
-                    </Link>
+                      <span>แก้ไขข้อมูลสินค้า (Edit)</span>
+                    </button>
                   </>
                 )}
               </div>
@@ -997,6 +1030,14 @@ export default function ItemMasterPage() {
           </div>
         </div>
       )}
+
+      {/* Edit Item Modal */}
+      <EditItemModal
+        isOpen={showEditModal}
+        item={itemToEdit}
+        onClose={() => setShowEditModal(false)}
+        onSuccess={handleEditSuccess}
+      />
     </div>
   );
 }

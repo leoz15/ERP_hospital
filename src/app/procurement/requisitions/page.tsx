@@ -2142,19 +2142,20 @@ function RequisitionsContent() {
                   <table className="w-full text-xs text-left">
                     <thead className="bg-[#F5F8FC] text-slate-700 border-b border-[#E2EAF4] uppercase font-semibold text-[11px] tracking-wider">
                       <tr>
-                        <th className="py-3 px-3 text-center w-10">#</th>
-                        <th className="py-3 px-4">รหัส / รายการสินค้า</th>
-                        <th className="py-3 px-3">
+                        <th scope="col" className="py-3 px-3 text-center w-10">#</th>
+                        <th scope="col" className="py-3 px-3 whitespace-nowrap">รหัสพัสดุ</th>
+                        <th scope="col" className="py-3 px-4">รายการสินค้า</th>
+                        <th scope="col" className="py-3 px-3">
                           คุณสมบัติเฉพาะ (Specification)
                         </th>
-                        <th className="py-3 px-3 text-center">หน่วย</th>
-                        <th className="py-3 px-3 text-right">จำนวนขอซื้อ</th>
-                        <th className="py-3 px-3 text-right">จำนวนอนุมัติ</th>
-                        <th className="py-3 px-3 text-right text-purple-700">
+                        <th scope="col" className="py-3 px-3 text-center">หน่วย</th>
+                        <th scope="col" className="py-3 px-3 text-right">จำนวนขอซื้อ</th>
+                        <th scope="col" className="py-3 px-3 text-right">จำนวนอนุมัติ</th>
+                        <th scope="col" className="py-3 px-3 text-right text-purple-700">
                           สั่งแล้ว (PO)
                         </th>
-                        <th className="py-3 px-3 text-right">ราคาประเมิน</th>
-                        <th className="py-3 px-4 text-right">มูลค่ารวม</th>
+                        <th scope="col" className="py-3 px-3 text-right">ราคาประเมิน</th>
+                        <th scope="col" className="py-3 px-4 text-right">มูลค่ารวม</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -2167,13 +2168,11 @@ function RequisitionsContent() {
                             <td className="py-3 px-3 text-center text-slate-400 font-mono">
                               {idx + 1}
                             </td>
-                            <td className="py-3 px-4">
-                              <div className="font-bold text-[#14213D]">
-                                {line.item?.itemName}
-                              </div>
-                              <div className="text-[11px] font-mono text-[#D97706]">
-                                {line.item?.itemCode}
-                              </div>
+                            <td className="py-3 px-3 font-mono font-bold text-[#D97706] whitespace-nowrap">
+                              {line.item?.itemCode}
+                            </td>
+                            <td className="py-3 px-4 font-bold text-[#14213D]">
+                              {line.item?.itemName}
                             </td>
                             <td className="py-3 px-3 text-slate-600 max-w-xs">
                               {line.specification ||

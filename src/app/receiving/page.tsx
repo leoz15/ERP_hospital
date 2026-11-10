@@ -1010,23 +1010,26 @@ function GoodsReceivingContent() {
                     <table className="w-full text-xs text-left">
                       <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2EAF4] font-bold text-[11px]">
                         <tr>
-                          <th className="py-2.5 px-3">รหัส/ชื่อสินค้า</th>
-                          <th className="py-2.5 px-2 text-center">หน่วย</th>
-                          <th className="py-2.5 px-2 text-right">สั่งซื้อ/ค้าง</th>
-                          <th className="py-2.5 px-2 text-center">ส่งตรวจจริง</th>
-                          <th className="py-2.5 px-2 text-center text-emerald-700">ผ่าน</th>
-                          <th className="py-2.5 px-2 text-center text-purple-700">กักกัน</th>
-                          <th className="py-2.5 px-2 text-center text-rose-700">ปฏิเสธ</th>
-                          <th className="py-2.5 px-2">Lot Number *</th>
-                          <th className="py-2.5 px-2">วันหมดอายุ *</th>
+                          <th scope="col" className="py-2.5 px-3 whitespace-nowrap">รหัสสินค้า</th>
+                          <th scope="col" className="py-2.5 px-3 min-w-[160px]">ชื่อสินค้า</th>
+                          <th scope="col" className="py-2.5 px-2 text-center">หน่วย</th>
+                          <th scope="col" className="py-2.5 px-2 text-right">สั่งซื้อ/ค้าง</th>
+                          <th scope="col" className="py-2.5 px-2 text-center">ส่งตรวจจริง</th>
+                          <th scope="col" className="py-2.5 px-2 text-center text-emerald-700">ผ่าน</th>
+                          <th scope="col" className="py-2.5 px-2 text-center text-purple-700">กักกัน</th>
+                          <th scope="col" className="py-2.5 px-2 text-center text-rose-700">ปฏิเสธ</th>
+                          <th scope="col" className="py-2.5 px-2">Lot Number *</th>
+                          <th scope="col" className="py-2.5 px-2">วันหมดอายุ *</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {linesData.map((line, idx) => (
                           <tr key={idx} className="hover:bg-[#F5F8FC]">
-                            <td className="py-2 px-3 min-w-[180px]">
-                              <div className="font-semibold text-[#14213D]">{line.itemName}</div>
-                              <div className="text-[10px] text-[#2563EB] font-mono">{line.itemCode}</div>
+                            <td className="py-2 px-3 whitespace-nowrap font-mono font-bold text-[#2563EB]">
+                              {line.itemCode}
+                            </td>
+                            <td className="py-2 px-3 font-semibold text-[#14213D]">
+                              {line.itemName}
                             </td>
                             <td className="py-2 px-2 text-center text-[#64748B]">
                               {line.unit}

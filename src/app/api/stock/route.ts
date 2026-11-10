@@ -19,6 +19,7 @@ export async function GET(request: Request) {
           ? {
               OR: [
                 { item: { itemCode: { contains: search } } },
+                { item: { barcode: { contains: search } } },
                 { item: { itemName: { contains: search } } },
                 { item: { genericName: { contains: search } } },
                 { warehouse: { name: { contains: search } } },
@@ -55,6 +56,7 @@ export async function GET(request: Request) {
           id: b.id,
           itemId: b.itemId,
           itemCode: b.item.itemCode,
+          barcode: b.item.barcode || null,
           itemName: b.item.itemName,
           genericName: b.item.genericName,
           categoryName: b.item.category.name,

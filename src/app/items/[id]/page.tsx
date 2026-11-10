@@ -14,8 +14,11 @@ import {
   ShoppingCart,
   RefreshCw,
   ShieldAlert,
+  Edit3,
+  Barcode,
 } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { EditItemModal } from '@/components/items/EditItemModal';
 
 export default function ItemDetailPage() {
   const params = useParams();
@@ -24,6 +27,7 @@ export default function ItemDetailPage() {
   const [item, setItem] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'STOCK' | 'LOTS' | 'MOVEMENTS' | 'PO'>('STOCK');
+  const [showEditModal, setShowEditModal] = useState(false);
 
   useEffect(() => {
     if (!params.id) return;
@@ -67,10 +71,16 @@ export default function ItemDetailPage() {
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="font-mono text-xs font-bold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                 {item.itemCode}
               </span>
+              {item.barcode && (
+                <span className="font-mono text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                  <Barcode className="w-3.5 h-3.5 text-slate-500" />
+                  <span>{item.barcode}</span>
+                </span>
+              )}
               <span className="text-xs text-[#94A3B8]">• {item.category.name}</span>
             </div>
             <h1 className="text-lg font-bold text-[#14213D] mt-1">{item.itemName}</h1>
@@ -80,26 +90,38 @@ export default function ItemDetailPage() {
           </div>
         </div>
 
-        {/* Quick summary stats */}
-        <div className="flex items-center gap-4 text-xs bg-[#F5F8FC] p-3 rounded-xl border border-[#E2EAF4]">
-          <div>
-            <span className="text-[#94A3B8] block">คงคลังรวม (On Hand)</span>
-            <span className="text-sm font-bold text-[#14213D] tabular-nums">
-              {totalOnHand.toLocaleString()} {item.unit}
-            </span>
+        {/* Quick summary stats & Edit Action */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="flex items-center gap-4 text-xs bg-[#F5F8FC] p-3 rounded-xl border border-[#E2EAF4]">
+            <div>
+              <span className="text-[#94A3B8] block">คงคลังรวม (On Hand)</span>
+              <span className="text-sm font-bold text-[#14213D] tabular-nums">
+                {totalOnHand.toLocaleString()} {item.unit}
+              </span>
+            </div>
+            <div className="border-l border-[#E2EAF4] pl-4">
+              <span className="text-[#94A3B8] block">พร้อมจ่าย (Available)</span>
+              <span className="text-sm font-bold text-blue-700 tabular-nums">
+                {totalAvailable.toLocaleString()} {item.unit}
+              </span>
+            </div>
+            <div className="border-l border-[#E2EAF4] pl-4">
+              <span className="text-[#94A3B8] block">มูลค่าสต็อกรวม</span>
+              <span className="text-sm font-bold text-emerald-700 tabular-nums">
+                ฿{totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </span>
+            </div>
           </div>
-          <div className="border-l border-[#E2EAF4] pl-4">
-            <span className="text-[#94A3B8] block">พร้อมจ่าย (Available)</span>
-            <span className="text-sm font-bold text-blue-700 tabular-nums">
-              {totalAvailable.toLocaleString()} {item.unit}
-            </span>
-          </div>
-          <div className="border-l border-[#E2EAF4] pl-4">
-            <span className="text-[#94A3B8] block">มูลค่าสต็อกรวม</span>
-            <span className="text-sm font-bold text-emerald-700 tabular-nums">
-              ฿{totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </span>
-          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowEditModal(true)}
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl text-xs font-semibold shadow-xs transition-all"
+            title="แก้ไขข้อมูลสินค้าและบาร์โค้ด"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+            <span>แก้ไขข้อมูลสินค้า (Edit)</span>
+          </button>
         </div>
       </div>
 
@@ -345,6 +367,15 @@ export default function ItemDetailPage() {
           </table>
         </div>
       )}
+      {/* Edit Item Modal */}
+      <EditItemModal
+        isOpen={showEditModal}
+        item={item}
+        onClose={() => setShowEditModal(false)}
+        onSuccess={(updated) =>
+          setItem((prev: any) => ({ ...prev, ...updated }))
+        }
+      />
     </div>
   );
 }

@@ -146,7 +146,7 @@ export function Sidebar({ mobileOpen = false, onClose }: { mobileOpen?: boolean;
       aria-modal={mobileOpen || undefined}
       aria-label="เมนูระบบงาน"
       onClick={(event) => { if ((event.target as HTMLElement).closest("a[href]")) onClose?.(); }}
-      className={`${mobileOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 xl:sticky xl:top-0 xl:flex w-[17rem] max-w-[85vw] bg-white text-[#14213D] flex-col flex-shrink-0 h-[100dvh] border-r border-[#E2EAF4] z-50 select-none outline-none`}
+      className={`${mobileOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 xl:sticky xl:top-0 xl:flex w-[17rem] max-w-[85vw] bg-white text-[#14213D] flex-col flex-shrink-0 h-[100dvh] border-r border-[#E2EAF4] z-40 xl:z-20 select-none outline-none`}
     >
       {/* 1. Header (InsightHub Style) - Aligned height (h-16 / 64px) and border with Topbar */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#E2EAF4] bg-white">

@@ -55,11 +55,13 @@ import {
   Legend,
 } from 'recharts';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { InventoryTrendsTab } from '@/components/inventory/InventoryTrendsTab';
 
 const CATEGORY_COLORS = ['#2563EB', '#60A5FA', '#0D9488', '#6366F1', '#8B5CF6', '#F28C28'];
 
 export default function InventoryDashboardPage() {
   const { selectedWarehouse, setSelectedWarehouse, refreshKey, triggerRefresh, addToast } = useApp();
+  const [activeDashboardTab, setActiveDashboardTab] = useState<'OVERVIEW' | 'TRENDS'>('OVERVIEW');
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [warehouses, setWarehouses] = useState<any[]>([]);
@@ -223,9 +225,78 @@ export default function InventoryDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto animate-fade-in font-sans pb-12">
-      {/* 1. Header Banner with Modern Airy SaaS Aesthetic */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#EFF6FF] via-[#F8FAFC] to-white border border-[#E2EAF4] p-6 sm:p-7 shadow-xs">
+    <>
+      <div className="space-y-6 max-w-7xl mx-auto animate-fade-in font-sans pb-12">
+      {/* Top Dashboard View Switcher Tablist (Below Topbar, Above Dashboard Header) */}
+      <div className="bg-white p-2 rounded-2xl border border-[#E2EAF4] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="สลับมุมมองแดชบอร์ดคลังสินค้า"
+          className="grid grid-cols-2 sm:inline-flex items-center bg-[#F5F8FC] p-1.5 rounded-xl border border-[#E2EAF4] gap-1.5"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-inventory-overview"
+            aria-selected={activeDashboardTab === 'OVERVIEW'}
+            aria-controls="panel-inventory-overview"
+            onClick={() => setActiveDashboardTab('OVERVIEW')}
+            className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              activeDashboardTab === 'OVERVIEW'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-[#64748B] hover:text-[#14213D] hover:bg-white/70'
+            }`}
+          >
+            <WarehouseIcon className="w-4 h-4 shrink-0" />
+            <span>ภาพรวมคลังสินค้า (Overview)</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-inventory-trends"
+            aria-selected={activeDashboardTab === 'TRENDS'}
+            aria-controls="panel-inventory-trends"
+            onClick={() => setActiveDashboardTab('TRENDS')}
+            className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              activeDashboardTab === 'TRENDS'
+                ? 'bg-[#2563EB] text-white shadow-sm'
+                : 'text-[#64748B] hover:text-[#14213D] hover:bg-white/70'
+            }`}
+          >
+            <TrendingUp className="w-4 h-4 shrink-0" />
+            <span>แนวโน้มคลังสินค้า (Inventory Trends)</span>
+            <span
+              className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                activeDashboardTab === 'TRENDS'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-blue-50 text-[#2563EB]'
+              }`}
+            >
+              12M
+            </span>
+          </button>
+        </div>
+
+        <div className="hidden md:flex items-center gap-2 px-3 text-xs text-[#64748B]">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span>
+            {activeDashboardTab === 'OVERVIEW'
+              ? 'มุมมองปัจจุบัน: สถานะคลังสินค้าแบบเรียลไทม์ & การควบคุม FEFO'
+              : 'มุมมองปัจจุบัน: วิเคราะห์แนวโน้มและเปรียบเทียบข้อมูลย้อนหลัง 12 เดือน'}
+          </span>
+        </div>
+      </div>
+
+      {activeDashboardTab === 'OVERVIEW' ? (
+        <div
+          id="panel-inventory-overview"
+          role="tabpanel"
+          aria-labelledby="tab-inventory-overview"
+          className="space-y-6"
+        >
+          {/* 1. Header Banner with Modern Airy SaaS Aesthetic */}
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#EFF6FF] via-[#F8FAFC] to-white border border-[#E2EAF4] p-6 sm:p-7 shadow-xs">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
@@ -809,13 +880,30 @@ export default function InventoryDashboardPage() {
           </table>
         </div>
       </div>
+        </div>
+      ) : (
+        <div
+          id="panel-inventory-trends"
+          role="tabpanel"
+          aria-labelledby="tab-inventory-trends"
+        >
+          <InventoryTrendsTab warehouses={warehouses} />
+        </div>
+      )}
+      </div>
 
       {/* ========================================================================= */}
       {/* MODAL 1: Full-Screen Stock Movement & Document Detail Modal               */}
       {/* ========================================================================= */}
       {selectedMovement && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-2 sm:p-4 md:p-6 animate-fade-in font-sans">
-          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full h-full max-w-6xl max-h-[96vh] flex flex-col overflow-hidden animate-scale-up">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 sm:p-6 animate-fade-in font-sans"
+          onClick={() => setSelectedMovement(null)}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Header: Clean Modern White Header */}
             <div className="bg-white p-5 sm:p-6 flex items-center justify-between border-b border-[#E2EAF4] shrink-0">
               <div className="flex items-center gap-4">
@@ -1042,8 +1130,14 @@ export default function InventoryDashboardPage() {
       {/* MODAL 2: Full-Screen Lot 360° & Expiry Inspection Modal                  */}
       {/* ========================================================================= */}
       {selectedLot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-2 sm:p-4 md:p-6 animate-fade-in font-sans">
-          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full h-full max-w-6xl max-h-[96vh] flex flex-col overflow-hidden animate-scale-up">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 sm:p-6 animate-fade-in font-sans"
+          onClick={() => setSelectedLot(null)}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Header: Clean Modern White Header */}
             <div className="bg-white p-5 sm:p-6 flex items-center justify-between border-b border-[#E2EAF4] shrink-0">
               <div className="flex items-center gap-4">
@@ -1239,8 +1333,14 @@ export default function InventoryDashboardPage() {
       {/* MODAL 3: Full-Screen 360° Item & Low Stock Inspection Modal              */}
       {/* ========================================================================= */}
       {selectedLowStockItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-2 sm:p-4 md:p-6 animate-fade-in font-sans">
-          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full h-full max-w-6xl max-h-[96vh] flex flex-col overflow-hidden animate-scale-up">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 sm:p-6 animate-fade-in font-sans"
+          onClick={() => setSelectedLowStockItem(null)}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl border border-[#E2EAF4] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Header: Clean Modern White Header */}
             <div className="bg-white p-5 sm:p-6 flex items-center justify-between border-b border-[#E2EAF4] shrink-0">
               <div className="flex items-center gap-4">
@@ -1392,6 +1492,6 @@ export default function InventoryDashboardPage() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

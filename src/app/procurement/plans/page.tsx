@@ -462,19 +462,22 @@ export default function ProcurementPlansPage() {
                   <table className="w-full text-xs text-left">
                     <thead className="bg-[#F5F8FC] text-slate-700 border-b border-[#E2EAF4] uppercase font-semibold text-[11px]">
                       <tr>
-                        <th className="py-2.5 px-3">รหัส / ชื่อสินค้า</th>
-                        <th className="py-2.5 px-3 text-right">จำนวนเป้าหมาย</th>
-                        <th className="py-2.5 px-3 text-right">ราคาประเมิน</th>
-                        <th className="py-2.5 px-3 text-right">งบประมาณรวม</th>
-                        <th className="py-2.5 px-3 text-right">จัดซื้อไปแล้ว</th>
+                        <th scope="col" className="py-2.5 px-3 whitespace-nowrap">รหัสสินค้า</th>
+                        <th scope="col" className="py-2.5 px-3">ชื่อสินค้า</th>
+                        <th scope="col" className="py-2.5 px-3 text-right">จำนวนเป้าหมาย</th>
+                        <th scope="col" className="py-2.5 px-3 text-right">ราคาประเมิน</th>
+                        <th scope="col" className="py-2.5 px-3 text-right">งบประมาณรวม</th>
+                        <th scope="col" className="py-2.5 px-3 text-right">จัดซื้อไปแล้ว</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {selectedPlan.lines?.map((line: any) => (
                         <tr key={line.id} className="hover:bg-[#F5F8FC]">
-                          <td className="py-2.5 px-3">
-                            <div className="font-semibold text-[#14213D]">{line.item?.itemName}</div>
-                            <div className="text-[11px] font-mono text-slate-400">{line.item?.itemCode}</div>
+                          <td className="py-2.5 px-3 font-mono font-bold text-blue-600 whitespace-nowrap">
+                            {line.item?.itemCode}
+                          </td>
+                          <td className="py-2.5 px-3 font-semibold text-[#14213D]">
+                            {line.item?.itemName}
                           </td>
                           <td className="py-2.5 px-3 text-right tabular-nums font-medium">
                             {line.targetQuantity?.toLocaleString()} {line.item?.unit}
@@ -1001,13 +1004,14 @@ export default function ProcurementPlansPage() {
                   <table className="w-full text-xs text-left">
                     <thead className="bg-slate-100/70 text-slate-700 border-b border-[#E2EAF4] uppercase font-semibold text-[11px]">
                       <tr>
-                        <th className="py-3 px-4 w-12 text-center">#</th>
-                        <th className="py-3 px-3">รหัส / ชื่อพัสดุและเวชภัณฑ์</th>
-                        <th className="py-3 px-3 text-right">จำนวนเป้าหมาย</th>
-                        <th className="py-3 px-3 text-right">ราคาประเมิน/หน่วย</th>
-                        <th className="py-3 px-3 text-right">งบประมาณรวม</th>
-                        <th className="py-3 px-3 text-right text-amber-700">จัดซื้อแล้ว</th>
-                        <th className="py-3 px-3 text-right text-emerald-700">คงเหลือตามแผน</th>
+                        <th scope="col" className="py-3 px-4 w-12 text-center">#</th>
+                        <th scope="col" className="py-3 px-3 whitespace-nowrap">รหัสพัสดุ</th>
+                        <th scope="col" className="py-3 px-3">ชื่อพัสดุและเวชภัณฑ์</th>
+                        <th scope="col" className="py-3 px-3 text-right">จำนวนเป้าหมาย</th>
+                        <th scope="col" className="py-3 px-3 text-right">ราคาประเมิน/หน่วย</th>
+                        <th scope="col" className="py-3 px-3 text-right">งบประมาณรวม</th>
+                        <th scope="col" className="py-3 px-3 text-right text-amber-700">จัดซื้อแล้ว</th>
+                        <th scope="col" className="py-3 px-3 text-right text-emerald-700">คงเหลือตามแผน</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -1017,9 +1021,11 @@ export default function ProcurementPlansPage() {
                           return (
                             <tr key={line.id || idx} className="hover:bg-[#F5F8FC] transition-colors">
                               <td className="py-3 px-4 text-center font-mono text-slate-400">{idx + 1}</td>
-                              <td className="py-3 px-3">
-                                <div className="font-semibold text-[#14213D]">{line.item?.itemName}</div>
-                                <div className="text-[11px] font-mono text-[#F28C28]">{line.item?.itemCode}</div>
+                              <td className="py-3 px-3 font-mono font-bold text-[#F28C28] whitespace-nowrap">
+                                {line.item?.itemCode}
+                              </td>
+                              <td className="py-3 px-3 font-semibold text-[#14213D]">
+                                {line.item?.itemName}
                               </td>
                               <td className="py-3 px-3 text-right font-medium text-[#14213D] tabular-nums">
                                 {line.targetQuantity?.toLocaleString()} {line.item?.unit}
@@ -1041,7 +1047,7 @@ export default function ProcurementPlansPage() {
                         })
                       ) : (
                         <tr>
-                          <td colSpan={7} className="py-8 text-center text-slate-400">
+                          <td colSpan={8} className="py-8 text-center text-slate-400">
                             ไม่มีรายการสินค้าในแผนจัดซื้อนี้
                           </td>
                         </tr>
